@@ -24,3 +24,25 @@ Import `db` (Firestore) and `auth` from `src/config/firebase.js`.
 - `src/middlewares/` – error handling, auth checks
 - `src/validators/` – input checks
 - `src/utils/` – small shared helpers
+
+## Products
+
+All routes below need a Firebase ID token for a user with the custom claim `admin: true`
+(`Authorization: Bearer <token>`). For local work without a login, set `AUTH_DISABLED=true` in `.env`.
+
+| Method | Path | Does |
+|---|---|---|
+| GET, POST | `/api/categories` | List or add categories |
+| GET, POST | `/api/products` | List or add products |
+| GET, PUT, DELETE | `/api/products/:id` | Read, replace or delete one |
+| PATCH | `/api/products/:id/visibility` | Show or hide on the website |
+| POST | `/api/products/import` | Import a CSV (`text/csv`); add `?dryRun=true` to preview |
+| POST | `/api/images` | Upload a JPG, PNG or WebP, up to 700 KB |
+| GET | `/api/images/:id` | View a photo (no token needed) |
+
+`npm test` runs the input checks.
+
+CSV columns: `name, category, size, price, stock`, and optionally `mrp`. One row per pack size.
+Imported products start hidden. Missing categories are created. Names that already exist are skipped.
+
+Photos are stored in Firestore (`images` collection) because Firebase Storage needs the paid plan.
