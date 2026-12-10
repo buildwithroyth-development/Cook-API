@@ -1,20 +1,12 @@
 import express from "express";
+import { errorHandler, notFound } from "./middlewares/errors.js";
+import routes from "./routes/index.js";
 
 const app = express();
 
 app.use(express.json());
-
-app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok" });
-});
-
-app.use((_req, res) => {
-  res.status(404).json({ error: "Not found" });
-});
-
-app.use((err, _req, res, _next) => {
-  console.error(err);
-  res.status(err.status || 500).json({ error: "Internal server error" });
-});
+app.use("/api", routes);
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
