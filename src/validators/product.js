@@ -28,8 +28,7 @@ function size(input) {
   if (!w || !isPrice(price)) fail("Enter a size and a price for each pack");
   if (mrp !== null && !isPrice(mrp)) fail("MRP must be a price");
   if (mrp !== null && mrp < price) fail("MRP cannot be lower than the selling price");
-  if (!Number.isInteger(stock) || stock < 0) fail("Stock must be a whole number, 0 or more");
-  return { w, price, mrp, stock, batch: text(input.batch, "Batch number", 40), expiry: date(input.expiry, "Expiry") };
+  return { w, price, mrp, stock: count(stock), batch: text(input.batch, "Batch number", 40), expiry: date(input.expiry, "Expiry") };
 }
 
 function offer(input) {
@@ -51,6 +50,31 @@ export function image(value) {
 export function visibility(value) {
   if (typeof value !== "boolean") fail("visible must be true or false");
   return value;
+}
+
+function count(value) {
+  if (!Number.isInteger(value) || value < 0) fail("Stock must be a whole number, 0 or more");
+  return value;
+}
+
+export const MAX_STOCK_CHANGES = 200;
+
+// Stock-take edits: each names a pack and carries only the fields that changed.
+export function parseStockChanges(body) {
+  const changes = body?.changes;
+  if (!Array.isArray(changes) || !changes.length) fail("There is nothing to save");
+  if (changes.length > MAX_STOCK_CHANGES) fail(`Save at most ${MAX_STOCK_CHANGES} packs at a time`);
+  return changes.map((change) => {
+    const productId = text(change?.productId, "Product", 80);
+    const w = text(change?.w, "Pack size", 40);
+    if (!/^[A-Za-z0-9_-]+$/.test(productId) || !w) fail("Each change needs a product and a pack size");
+    const fields = {};
+    if (change.stock !== undefined) fields.stock = count(change.stock);
+    if (change.batch !== undefined) fields.batch = text(change.batch, "Batch number", 40);
+    if (change.expiry !== undefined) fields.expiry = date(change.expiry, "Expiry");
+    if (!Object.keys(fields).length) fail("There is nothing to save");
+    return { productId, w, fields };
+  });
 }
 
 // Returns only the known fields, so nothing else from the request reaches Firestore.

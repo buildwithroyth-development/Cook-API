@@ -37,7 +37,9 @@ All routes below need a Firebase ID token for a user with the custom claim `admi
 | PATCH | `/api/categories/:id/visibility` | Show or hide (`{ "visible": false }`) |
 | PUT | `/api/categories/:id/products` | Move products here (`{ "productIds": [] }`) |
 | GET, POST | `/api/products` | List or add products |
-| GET, PUT, DELETE | `/api/products/:id` | Read, replace or delete one |
+| PATCH | `/api/products/stock` | Save a stock count (`{ "changes": [{ "productId", "w", "stock", "batch", "expiry" }] }`) |
+| GET | `/api/orders` | All orders, newest first |
+| GET, PUT, DELETE | `/api/products/:id` | Read, replace or delete one. The `id` is a code such as `CWS-0001` |
 | PATCH | `/api/products/:id/visibility` | Show or hide on the website |
 | POST | `/api/products/import` | Import a CSV (`text/csv`); add `?dryRun=true` to preview |
 | POST | `/api/images` | Upload a JPG, PNG or WebP, up to 700 KB |
