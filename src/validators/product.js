@@ -41,7 +41,7 @@ function offer(input) {
   return { pct, tag: text(input?.tag, "Offer label", 40), start, end };
 }
 
-function image(value) {
+export function image(value) {
   const url = text(value, "Photo link", 1000);
   const uploaded = /^\/api\/images\/[A-Za-z0-9]+$/.test(url);
   if (url && !uploaded && !/^https?:\/\//i.test(url)) fail("Photo link must start with http:// or https://");

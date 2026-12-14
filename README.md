@@ -33,6 +33,9 @@ All routes below need a Firebase ID token for a user with the custom claim `admi
 | Method | Path | Does |
 |---|---|---|
 | GET, POST | `/api/categories` | List or add categories |
+| PUT, DELETE | `/api/categories/:id` | Rename, change photo, or delete an empty category |
+| PATCH | `/api/categories/:id/visibility` | Show or hide (`{ "visible": false }`) |
+| PUT | `/api/categories/:id/products` | Move products here (`{ "productIds": [] }`) |
 | GET, POST | `/api/products` | List or add products |
 | GET, PUT, DELETE | `/api/products/:id` | Read, replace or delete one |
 | PATCH | `/api/products/:id/visibility` | Show or hide on the website |

@@ -28,9 +28,11 @@ export async function getImage(id) {
   return doc.data();
 }
 
-// Removes an uploaded photo that no product uses any more. Outside links are left alone.
+// Removes an uploaded photo that no product or category uses any more. Outside links are left alone.
 export async function discardImage(url) {
   if (!url?.startsWith(PREFIX)) return;
-  const used = await db.collection("products").where("image", "==", url).limit(1).get();
-  if (used.empty) await images.doc(url.slice(PREFIX.length)).delete();
+  const uses = await Promise.all(
+    ["products", "categories"].map((name) => db.collection(name).where("image", "==", url).limit(1).get()),
+  );
+  if (uses.every((snapshot) => snapshot.empty)) await images.doc(url.slice(PREFIX.length)).delete();
 }

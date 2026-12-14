@@ -1,12 +1,29 @@
 import * as service from "../services/category.service.js";
-import { httpError } from "../utils/httpError.js";
+import { parseCategory, parseProductIds } from "../validators/category.js";
+import { visibility } from "../validators/product.js";
 
 export async function list(_req, res) {
   res.json(await service.listCategories());
 }
 
 export async function create(req, res) {
-  const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
-  if (!name || name.length > 60) throw httpError(400, "Enter a category name (at most 60 characters)");
-  res.status(201).json(await service.createCategory(name));
+  res.status(201).json(await service.createCategory(parseCategory(req.body)));
+}
+
+export async function update(req, res) {
+  res.json(await service.updateCategory(req.params.id, parseCategory(req.body)));
+}
+
+export async function setVisibility(req, res) {
+  res.json(await service.setVisibility(req.params.id, visibility(req.body?.visible)));
+}
+
+export async function moveProducts(req, res) {
+  await service.moveProducts(req.params.id, parseProductIds(req.body));
+  res.status(204).end();
+}
+
+export async function remove(req, res) {
+  await service.deleteCategory(req.params.id);
+  res.status(204).end();
 }

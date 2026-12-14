@@ -12,7 +12,7 @@ export async function importProducts(csv, { dryRun }) {
     // A batch is all or nothing. MAX_ROWS keeps this under Firestore's batch size.
     const batch = db.batch();
     for (const { id, name } of plan.newCategories) {
-      batch.set(db.collection("categories").doc(id), { name, createdAt: now });
+      batch.set(db.collection("categories").doc(id), { name, image: "", visible: true, createdAt: now });
     }
     for (const product of plan.products) {
       batch.set(db.collection("products").doc(), { ...product, createdAt: now, updatedAt: now });

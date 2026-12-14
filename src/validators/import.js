@@ -16,7 +16,8 @@ export function planImport(text, { categories, productNames }) {
   if (!rows.length) throw httpError(400, "The file has no products");
   if (rows.length > MAX_ROWS) throw httpError(400, `Import at most ${MAX_ROWS} rows at a time`);
 
-  const known = new Map(categories.map((c) => [c.id, c.name]));
+  const known = new Map(categories.map((c) => [slugify(c.name), c.id]));
+  const ids = new Set(categories.map((c) => c.id));
   const taken = new Set(productNames.map((n) => n.toLowerCase()));
   const products = new Map();
   const newCategories = new Map();
@@ -29,8 +30,11 @@ export function planImport(text, { categories, productNames }) {
       if (empty.length) throw new Error(`Missing ${empty.join(", ")}`);
       if (taken.has(row.name.toLowerCase())) throw new Error(`"${row.name}" already exists`);
 
-      const categoryId = slugify(row.category);
-      if (!categoryId || row.category.length > 60 || categoryId.length > 80) throw new Error("Category name is not valid");
+      const slug = slugify(row.category);
+      if (!slug || row.category.length > 60 || slug.length > 80) throw new Error("Category name is not valid");
+      // A new name whose slug is another category's old id gets a different one.
+      let categoryId = known.get(slug) ?? slug;
+      while (!known.has(slug) && ids.has(categoryId)) categoryId += "-2";
 
       const key = row.name.toLowerCase();
       const earlier = products.get(key);
@@ -51,7 +55,7 @@ export function planImport(text, { categories, productNames }) {
       });
 
       products.set(key, product);
-      if (!known.has(categoryId)) newCategories.set(categoryId, newCategories.get(categoryId) ?? row.category);
+      if (!known.has(slug)) newCategories.set(categoryId, newCategories.get(categoryId) ?? row.category);
     } catch (err) {
       skipped.push({ line, reason: err.message });
     }
