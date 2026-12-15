@@ -9,7 +9,9 @@ export async function requireAdmin(req, _res, next) {
   const [scheme, token] = (req.headers.authorization ?? "").split(" ");
   if (scheme !== "Bearer" || !token) throw httpError(401, "Sign in to continue");
 
-  const user = await auth.verifyIdToken(token, true).catch(() => {
+  // The revocation check is a network round trip to Firebase, so only changes pay for it.
+  const isRead = req.method === "GET" || req.method === "HEAD";
+  const user = await auth.verifyIdToken(token, !isRead).catch(() => {
     throw httpError(401, "Sign in again");
   });
   if (user.admin !== true) throw httpError(403, "Admins only");
