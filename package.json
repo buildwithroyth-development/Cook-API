@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "nodemon --watch src --watch .env --ext js,json,env --exec \"node --env-file-if-exists=.env\" src/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "create-admin": "node --env-file-if-exists=.env scripts/create-admin.js"
   },
   "dependencies": {
     "express": "^5.1.0",
