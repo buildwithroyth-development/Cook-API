@@ -4,3 +4,4 @@ npm-debug.log*
 service-account*.json
 *firebase-adminsdk*.json
 .vercel
+.env.local
