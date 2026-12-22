@@ -36,6 +36,10 @@ All routes below need a Firebase ID token for a user with the custom claim `admi
 | PUT, DELETE | `/api/categories/:id` | Rename, change photo, or delete an empty category |
 | PATCH | `/api/categories/:id/visibility` | Show or hide (`{ "visible": false }`) |
 | PUT | `/api/categories/:id/products` | Move products here (`{ "productIds": [] }`) |
+| GET, POST | `/api/users` | List admins, or create one (`{ "name", "email", "password" }`) |
+| POST | `/api/users/:uid/approve` | Approve someone who asked for an account |
+| POST | `/api/auth/register` | Public. Ask for an account (`{ name, email, password }`); an admin must approve it |
+| DELETE | `/api/users/:uid` | Remove an admin (not yourself) |
 | GET, POST | `/api/products` | List or add products |
 | PATCH | `/api/products/stock` | Save a stock count (`{ "changes": [{ "productId", "w", "stock", "batch", "expiry" }] }`) |
 | GET | `/api/orders` | All orders, newest first |

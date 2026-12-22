@@ -22,5 +22,6 @@ if (!user) {
   console.log(`Changed the password of ${email}`);
 }
 
-await auth.setCustomUserClaims(user.uid, { ...user.customClaims, admin: true });
+const { pending: _pending, ...claims } = user.customClaims ?? {};
+await auth.setCustomUserClaims(user.uid, { ...claims, admin: true });
 console.log(`${email} is now an admin. Sign out and in again if you were signed in.`);
