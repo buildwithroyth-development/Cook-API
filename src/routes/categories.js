@@ -5,6 +5,8 @@ const router = Router();
 
 router.get("/", categories.list);
 router.post("/", categories.create);
+router.get("/all-photo", categories.allPhoto);
+router.put("/all-photo", categories.setAllPhoto);
 router.put("/:id", categories.update);
 router.patch("/:id/visibility", categories.setVisibility);
 router.put("/:id/products", categories.moveProducts);

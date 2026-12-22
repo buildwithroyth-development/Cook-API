@@ -5,3 +5,8 @@ service-account*.json
 *firebase-adminsdk*.json
 .vercel
 .env.local
+# Firebase emulator logs
+firebase-debug.log
+firestore-debug.log
+# Emails saved instead of sent on this computer
+mail-outbox/

@@ -1,9 +1,18 @@
 import * as service from "../services/category.service.js";
 import { parseCategory, parseProductIds } from "../validators/category.js";
-import { visibility } from "../validators/product.js";
+import { getAllPhoto, saveAllPhoto } from "../services/settings.service.js";
+import { image, visibility } from "../validators/product.js";
 
 export async function list(_req, res) {
   res.json(await service.listCategories());
+}
+
+export async function allPhoto(_req, res) {
+  res.json(await getAllPhoto());
+}
+
+export async function setAllPhoto(req, res) {
+  res.json(await saveAllPhoto(image(req.body?.image)));
 }
 
 export async function create(req, res) {
