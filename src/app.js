@@ -7,6 +7,9 @@ import { razorpayWebhook } from "./controllers/shop.controller.js";
 
 const app = express();
 
+// Vercel puts the visitor's address in X-Forwarded-For. Without this, limit() would count everyone as one.
+if (process.env.VERCEL) app.set("trust proxy", 1);
+
 app.use(cors);
 // Before express.json(): Razorpay signs the raw body.
 app.post("/api/shop/razorpay/webhook", marksChange, express.raw({ type: "application/json", limit: "200kb" }), razorpayWebhook);
