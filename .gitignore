@@ -5,3 +5,5 @@ service-account*.json
 *firebase-adminsdk*.json
 .vercel
 .env.local
+# Emails saved instead of sent on this computer
+mail-outbox/
